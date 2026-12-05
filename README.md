@@ -73,6 +73,6 @@ DB_PASS=sua_senha java -jar target/ClinicaMediccaNP2-1.0-SNAPSHOT.jar
 - **Coleções:** `List/ArrayList` guardam em memória o resultado das buscas JDBC; a persistência real está no MySQL.
 
 ## Equipe
-João Luiz Borges Morais, 20251112482, Engenharia de Software
-Samuel Araújo Monteiro Filho - 20251112133
-Joel Costa Silva - 20251113088
+- João Luiz Borges Morais
+- Samuel Araújo Monteiro Filho
+- Joel Costa Silva
