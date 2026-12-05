@@ -1,0 +1,8 @@
+br\com\clinica\Medico.class
+br\com\clinica\ConexaoBanco.class
+br\com\clinica\ClinicaMediccaNP2.class
+br\com\clinica\Consulta$StatusConsulta.class
+br\com\clinica\Main.class
+br\com\clinica\TesteConexao.class
+br\com\clinica\Consulta.class
+br\com\clinica\Paciente.class
