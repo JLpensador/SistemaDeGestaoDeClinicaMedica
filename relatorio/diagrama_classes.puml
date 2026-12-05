@@ -1,0 +1,120 @@
+@startuml
+' Cole em https://www.plantuml.com/plantuml ou use a extensão "PlantUML" do VS Code
+skinparam classAttributeIconSize 0
+hide empty members
+
+package modelo {
+  abstract class Pessoa {
+    -id : long
+    -nome : String
+    +getId() : long
+    +getNome() : String
+    +setNome(nome : String)
+    {static} +validarNome(nome : String) : String
+  }
+  class Paciente {
+    -dataNascimento : LocalDate
+    -telefone : String
+    +atualizarTelefone(telefone : String)
+    +atualizarDataNascimento(data : LocalDate)
+    {static} +validarTelefone(t : String) : String
+  }
+  class Medico {
+    -especialidade : String
+    -crm : String
+    +atualizarEspecialidade(e : String)
+    +atualizarCrm(crm : String)
+    {static} +validarCrm(crm : String) : String
+  }
+  class Consulta {
+    -id : long
+    -dataHora : LocalDateTime
+    -status : StatusConsulta
+    +realizar()
+    +cancelar()
+    +estaAtiva() : boolean
+  }
+  enum StatusConsulta {
+    AGENDADA
+    REALIZADA
+    CANCELADA
+  }
+}
+
+package persistencia {
+  class ConexaoBanco {
+    {static} +obterConexao() : Connection
+    {static} +testarConexao() : boolean
+  }
+  class PacienteRepositorio {
+    +inserir(p) : long
+    +listar() : List<Paciente>
+    +buscarPorId(id) : Optional<Paciente>
+    +atualizar(p) : boolean
+    +excluir(id) : boolean
+  }
+  class MedicoRepositorio {
+    +inserir(m) : long
+    +listar() : List<Medico>
+    +buscarPorId(id) : Optional<Medico>
+    +atualizar(m) : boolean
+    +excluir(id) : boolean
+  }
+  class ConsultaRepositorio {
+    +agendar(c) : long
+    +listar() : List<Consulta>
+    +listarPorPaciente(id) : List<Consulta>
+    +listarPorMedico(id) : List<Consulta>
+    +atualizarStatus(id, novo, anterior) : boolean
+    +existeConsultaAtiva(medicoId, dataHora) : boolean
+    +excluir(id) : boolean
+  }
+}
+
+package servico {
+  class ClinicaServico {
+    +cadastrarPaciente(...) : long
+    +cadastrarMedico(...) : long
+    +agendarConsulta(pacId, medId, dataHora) : long
+    +validarAgenda(medId, dataHora)
+    +cancelarConsulta(id)
+    +realizarConsulta(id)
+  }
+  class ClinicaException
+}
+
+package ui {
+  class MenuPrincipal {
+    +executar()
+  }
+  class Console {
+    +lerOpcao(...) : int
+    +ler(pergunta, conversor) : T
+  }
+}
+
+package relatorio {
+  class RelatorioEmSegundoPlano {
+    +gerar(consultas, atrasoMs) : Future<ResumoConsultas>
+  }
+  class ResumoConsultas <<record>>
+}
+
+Pessoa <|-- Paciente
+Pessoa <|-- Medico
+Paciente "1" -- "0..*" Consulta : possui
+Medico "1" -- "0..*" Consulta : atende
+Consulta --> StatusConsulta
+
+MenuPrincipal --> ClinicaServico
+MenuPrincipal --> Console
+MenuPrincipal ..> RelatorioEmSegundoPlano
+RelatorioEmSegundoPlano ..> ResumoConsultas
+ClinicaServico --> PacienteRepositorio
+ClinicaServico --> MedicoRepositorio
+ClinicaServico --> ConsultaRepositorio
+ClinicaServico ..> ClinicaException
+PacienteRepositorio ..> ConexaoBanco
+MedicoRepositorio ..> ConexaoBanco
+ConsultaRepositorio ..> ConexaoBanco
+@enduml
