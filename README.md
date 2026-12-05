@@ -1,4 +1,4 @@
-# Sistema de Gestão de Clínica Médica — NP2 (Laboratório de POO, 2026.2)
+# Sistema de Gestão de Clínica Médica
 
 Aplicação Java em console (menu textual) com persistência em **MySQL via JDBC**.
 Cadastro de pacientes e médicos (CRUD), agendamento de consultas com regra de
